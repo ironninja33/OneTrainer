@@ -153,6 +153,7 @@ class LinuxCloud(BaseCloud):
 
         cmd="export PATH=$PATH:/usr/local/cuda/bin:/venv/main/bin \
              && export PYTHONUNBUFFERED=1 \
+             && export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
              && export OT_LAZY_UPDATES=true"
 
         if self.config.secrets.huggingface_token != "":
